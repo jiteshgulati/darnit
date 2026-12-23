@@ -115,6 +115,9 @@ For complex frameworks, any layer can be extended with Python plugins.
 If your controls only need file checks and template-based remediation, you can
 create a working MCP server with just a TOML file:
 
+<!-- Blocks marked guide-file are written to that path and run by
+     scripts/implementation-guide-smoke.sh in CI. Keep the markers with the blocks. -->
+<!-- guide-file: my-standard.toml -->
 ```toml
 # my-standard.toml
 [metadata]
@@ -205,6 +208,7 @@ groups, and a plugin needs both:
   `darnit audit --framework mystandard` and `darnit serve --framework mystandard`
   find a framework by name only through this group.
 
+<!-- guide-file: darnit-mystandard/pyproject.toml -->
 ```toml
 [project]
 name = "darnit-mystandard"
@@ -239,6 +243,7 @@ fails with `Framework 'mystandard' not found`.
 
 ### The register() function
 
+<!-- guide-file: darnit-mystandard/src/darnit_mystandard/__init__.py -->
 ```python
 # src/darnit_mystandard/__init__.py
 from pathlib import Path
@@ -327,6 +332,7 @@ the handlers.
 
 ### Minimal implementation
 
+<!-- guide-file: darnit-mystandard/src/darnit_mystandard/implementation.py -->
 ```python
 # src/darnit_mystandard/implementation.py
 from pathlib import Path
@@ -382,6 +388,7 @@ this file via `get_framework_config_path()`.
 
 ### Metadata section
 
+<!-- guide-file: darnit-mystandard/src/darnit_mystandard/mystandard.toml -->
 ```toml
 [metadata]
 name = "mystandard"
@@ -398,6 +405,7 @@ url = "https://example.com/mystandard"
 Each control is defined under `[controls."CONTROL-ID"]`. Controls can have
 declarative passes that the framework executes without Python code:
 
+<!-- guide-file: darnit-mystandard/src/darnit_mystandard/mystandard.toml -->
 ```toml
 [controls."MS-DOC-01"]
 name = "ReadmeExists"

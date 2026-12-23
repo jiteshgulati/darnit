@@ -363,6 +363,25 @@ jobs:
           )
           PY
 
+  # Builds the plugin docs/IMPLEMENTATION_GUIDE.md describes from the guide's
+  # own code blocks and runs it. darnit-hello is maintained next to the code;
+  # the guide is not, and it broke without a failing check (#1235).
+  implementation_guide_smoke:
+    name: Implementation guide smoke (build the guide's plugin)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v5
+        with:
+          python-version: ${{ env.PYTHON_VERSION }}
+
+      - name: Build and audit the guide's plugin
+        run: scripts/implementation-guide-smoke.sh .
+
   # Every other job installs with `uv sync`, which uses uv.lock and the dev
   # group. This one installs the built wheels with pip and a fresh, unlocked
   # dependency resolve, as a `pip install darnit-mcp` user does, and runs one

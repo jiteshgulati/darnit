@@ -33,6 +33,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   GitHub handles (#497).
 - `darnit install` accepts `--client codex` (`$CODEX_HOME/config.toml` `[mcp_servers.darnit]` and `$CODEX_HOME/skills/`) and `--client opencode` (`~/.config/opencode/opencode.json` `mcp.servers.darnit` and `~/.config/opencode/skills/`), and `--client cursor` now installs skills to `~/.cursor/skills/` alongside `~/.cursor/mcp.json` (fixes #388).
 - Operator configuration supports `[llm] base_url` to direct model judgments to local or custom OpenAI-compatible endpoints (Ollama, LM Studio, vLLM) via OpenAI Chat Completions (while hosted OpenAI continues using the Responses API). When configured, the provider API key is optional, preflight checks endpoint reachability fast (<2s), ambient environment base URL variables are ignored, and every judgment records `llm_endpoint` and `llm_endpoint_kind` in its evidence (fixes #764).
+- CI builds the example plugin from the code blocks of
+  `docs/IMPLEMENTATION_GUIDE.md`, installs it with darnit-core from the
+  checkout, and fails unless `darnit list` shows it and `darnit audit -f
+  mystandard` and the Quick Start TOML run their controls
+  (`scripts/implementation-guide-smoke.sh`). The guide's plugin was missing
+  its `darnit.frameworks` entry point for a month without a failing check
+  (#1235).
 
 ### Changed
 
